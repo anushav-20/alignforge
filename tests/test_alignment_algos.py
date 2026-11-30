@@ -4,7 +4,6 @@ import numpy as np
 import pytest
 import torch
 
-from alignforge import data as D
 from alignforge import evaluate as E
 from alignforge import hacking, hitl, interp
 from alignforge import reward as R
