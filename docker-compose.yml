@@ -1,0 +1,17 @@
+# Reproduce the whole study:   docker compose run --rm pipeline
+# Quick smoke run (minutes):   docker compose run --rm pipeline python scripts/run_pipeline.py --quick
+services:
+  pipeline:
+    build: .
+    command: ["python", "scripts/run_pipeline.py"]
+    environment:
+      OMP_NUM_THREADS: "4"
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./docs/results:/app/docs/results
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.16.2
+    profiles: ["tracking"]
+    command: mlflow server --host 0.0.0.0 --port 5000
+    ports: ["5000:5000"]

@@ -1,0 +1,13 @@
+# Full study (~15-25 min on 4 CPU cores).  Every stage is cached under artifacts/ (use --force to retrain).
+seed: 0
+model: {d_model: 64, n_layers: 3, n_heads: 4, arch: gpt}
+pretrain: {steps: 2500, batch: 64, lr: 0.003, noise: 0.3}
+sft: {n_examples: 4000, steps: 600, lr: 0.001}
+lora: {r: 8, alpha: 16, steps: 600, lr: 0.003}
+reward: {pairs: 6000, steps: 400, seeds: 3}
+dpo: {pairs: 4000, steps: 300, beta: 0.1, lr: 0.0003}
+ppo: {steps: 100, batch: 64, kl_coef: 0.05, lr: 0.00005, max_new: 24}
+hacking: {length_bias: 0.8, bon_prompts: 100, bon_max_n: 64, ppo_steps: 120, kl_weak: 0.01, kl_strong: 0.3}
+distill: {student_d_model: 32, student_layers: 2, steps: 500}
+arch_compare: {steps: 1200}
+eval: {quick: false}

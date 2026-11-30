@@ -1,0 +1,13 @@
+# Smoke-test configuration (~3-5 min): same code path, far fewer steps. Numbers are NOT comparable to the full study.
+seed: 0
+model: {d_model: 48, n_layers: 2, n_heads: 4, arch: gpt}
+pretrain: {steps: 600, batch: 64, lr: 0.003, noise: 0.3}
+sft: {n_examples: 2000, steps: 200, lr: 0.001}
+lora: {r: 8, alpha: 16, steps: 200, lr: 0.003}
+reward: {pairs: 2000, steps: 120, seeds: 2}
+dpo: {pairs: 1500, steps: 80, beta: 0.1, lr: 0.0003}
+ppo: {steps: 15, batch: 32, kl_coef: 0.05, lr: 0.00005, max_new: 24}
+hacking: {length_bias: 0.8, bon_prompts: 30, bon_max_n: 16, ppo_steps: 15, kl_weak: 0.01, kl_strong: 0.3}
+distill: {student_d_model: 24, student_layers: 1, steps: 100}
+arch_compare: {steps: 300}
+eval: {quick: true}

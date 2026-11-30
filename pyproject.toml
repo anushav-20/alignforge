@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alignforge"
+version = "0.1.0"
+description = "Open-source LLM alignment laboratory: SFT, LoRA, reward modelling, DPO, PPO, safety evaluation and mechanistic interpretability."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.26", "torch>=2.2", "pyyaml>=6"]
+
+[project.optional-dependencies]
+hf = ["transformers>=4.40", "peft>=0.10", "trl>=0.9", "accelerate>=0.30"]
+eval = ["lm-eval>=0.4"]
+viz = ["matplotlib>=3.8"]
+track = ["mlflow>=2.10", "wandb>=0.16"]
+api = ["fastapi>=0.110", "uvicorn>=0.29"]
+dev = ["pytest>=8", "pytest-cov", "ruff", "httpx"]
+all = ["alignforge[hf,viz,dev]"]
+
+[project.scripts]
+alignforge = "alignforge.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["alignforge*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::UserWarning", "ignore::FutureWarning", "ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "E702", "E741", "B905", "E731"]
