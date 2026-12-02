@@ -30,6 +30,7 @@ It has four parts:
 - [Quick start](#quick-start)
 - [Scripts](#scripts)
 - [Project structure](#project-structure)
+- [Architecture](#architecture)
 - [Testing](#testing)
 - [Security](#security)
 - [Deployment](#deployment)
@@ -177,6 +178,24 @@ alignforge/
 ├── docs/               ARCHITECTURE.md, DECISIONS.md, results/
 └── .github/workflows/  ci.yml, publish.yml
 ```
+
+## Architecture
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│ scripts/run_pipeline.py + configs/*.yaml     Orchestration, reporting    │
+├────────────────────────────────────────────────────────────────────────┤
+│ evaluate.py  interp.py  hacking.py  hitl.py   Measurement & analysis     │
+├────────────────────────────────────────────────────────────────────────┤
+│ train.py (SFT, LoRA, KD)  reward.py  dpo.py  ppo.py   Post-training      │
+├────────────────────────────────────────────────────────────────────────┤
+│ tasks.py  data.py  tokenizer.py              The assistant world         │
+├────────────────────────────────────────────────────────────────────────┤
+│ model.py (GPT / LLaMA style, hook points)   hf.py (HF adapter)           │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+More detail, including the reasoning behind the main choices, is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 ## Testing
 
